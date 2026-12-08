@@ -71,25 +71,44 @@ svg{display:block}
     <div class="chips" id="nchips"><button class="chip on" data-a="n" data-x="1">Solo</button><button class="chip" data-a="n" data-x="2">2 players</button><button class="chip" data-a="n" data-x="3">3 players</button><button class="chip" data-a="n" data-x="4">4 players</button></div>
     <div id="names"><input id="nm0" placeholder="Player 1" maxlength="16" aria-label="Player 1 name"><input id="nm1" placeholder="Player 2" maxlength="16" aria-label="Player 2 name"><input id="nm2" placeholder="Player 3" maxlength="16" aria-label="Player 3 name"><input id="nm3" placeholder="Player 4" maxlength="16" aria-label="Player 4 name"></div>
     <div class="acts"><button class="b pri" data-a="start">Break ground</button><button class="b" data-a="resume" id="resume" hidden>Resume saved game</button><button class="b tl" data-a="stats">Stats &amp; high scores</button></div>
-    <details class="rules"><summary>City planning regulations</summary><ul>
-      <li>Each round, three cards are turned over. Each one pairs a house number (1–15) with an action. Everyone uses the same three that round and picks one.</li>
-      <li>Write the number on any empty lot. On each street, numbers must go up from left to right, with no repeats.</li>
-      <li><b>Park:</b> cross off the next park on the street you built on. That street scores the first number still showing.</li>
-      <li><b>Pool:</b> if you built on a lot with a pool, cross off the next pool value.</li>
-      <li><b>Pylon:</b> change the number by −2 to +2 (0–17 allowed). Most pylons used scores 7, second most 4, third most 1. Solo: 7 for 6 or more, 4 for 4–5, 1 for 2–3.</li>
-      <li><b>Fence:</b> put up a fence between any two lots. A neighbourhood is 1–6 filled lots between fences (street ends count as fences).</li>
-      <li><b>Investing:</b> raise what every neighbourhood of one size is worth.</li>
-      <li><b>Extension:</b> copy a neighbour's number onto an empty lot beside it. Each one costs more points.</li>
-      <li><b>City plans A, B, C:</b> claim with unused, finished neighbourhoods of the listed sizes. First to claim gets the higher value.</li>
-      <li>No card fits? Take a refusal. The game ends after the round in which someone completes all 3 plans, takes a 3rd refusal, or fills every lot.</li>
-      <li><b>Daily and challenge games</b> use two tweaks: a completed city plan always scores its higher value, and pylons score 1 for 1–3 used, 4 for 4–6 and 7 for 7–9.</li>
-    </ul></details>
   </div>
   <div class="pad mt">
     <h2>Challenge friends</h2>
     <p class="sub">After any game, tap <b>Challenge a friend</b> on the final score screen to send them the same cards in the same order. Got a code?</p>
     <div class="row"><input class="ln code-in" id="ccode" placeholder="ABC123" maxlength="6" aria-label="Challenge code" autocapitalize="characters"><button class="b tl" data-a="copen">Open a challenge</button></div>
     <p class="errn" id="cmsg" hidden></p>
+  </div>
+  <div class="pad mt howto" id="howto">
+    <h2>How to play</h2>
+    <p class="hgoal">Build three streets of houses and score the most points by the end of the game.</p>
+    <ol class="steps">
+      <li><b>Pick a card.</b> Each round, three cards turn over. Each one is a house number (1–15) paired with an action. Choose one pair. In pass-and-play, everyone uses the same three cards that round.</li>
+      <li><b>Build the house.</b> Write the number on any empty lot. On every street, numbers must go up from left to right, with no repeats.</li>
+      <li><b>Do the action</b> (optional). Then end your turn.</li>
+    </ol>
+    <h3>The six actions</h3>
+    <ul class="acts6">
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-park"/></svg><span><b>Park.</b> Cross off the next park on the street you built on. Each street scores the first number still showing.</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-pool"/></svg><span><b>Pool.</b> Built on a lot with a pool? Cross off the next pool value.</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-pylon"/></svg><span><b>Pylon.</b> Change the number by up to 2 either way (0–17 allowed). The most pylons used scores 7, second most 4, third most 1.</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-fence"/></svg><span><b>Fence.</b> Put a fence between any two lots to split a street into neighbourhoods.</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-invest"/></svg><span><b>Investing.</b> Raise what every neighbourhood of one size (1–6 houses) is worth.</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-ext"/></svg><span><b>Extension.</b> Copy a neighbour's number onto the empty lot beside it. Handy, but each one costs more points.</span></li>
+    </ul>
+    <h3>Neighbourhoods and city plans</h3>
+    <p>A <b>neighbourhood</b> is 1 to 6 filled lots in a row between fences (the street ends count as fences). Each one scores the value for its size in the Investing section.</p>
+    <p>Each game has three <b>city plans</b> (A, B, C) asking for neighbourhoods of certain sizes. Claim one at the end of your turn when you have them. The first to claim a plan gets the higher value, later players the lower. Neighbourhoods used for a plan can't be used again.</p>
+    <h3>Refusals and the end</h3>
+    <p>If no card fits anywhere, you take a <b>refusal</b> (penalty points). The game ends after the round in which someone completes all three plans, takes a third refusal, or fills every lot.</p>
+    <h3>Scoring</h3>
+    <p class="eqline">City plans + parks + pools + pylons + neighbourhoods − extensions − refusals</p>
+    <h3>Daily and challenge games</h3>
+    <ul class="tw2">
+      <li>Everyone gets the same cards in the same order. The daily game is one try per name and resets at midnight Toronto time.</li>
+      <li>A completed city plan always scores its higher value.</li>
+      <li>Pylons score on your own count: 1–3 used is 1 point, 4–6 is 4 and 7–9 is 7.</li>
+    </ul>
+    <p class="sub">Solo classic games score pylons on your own count too: 2–3 used is 1 point, 4–5 is 4, 6 or more is 7.</p>
   </div>
 </section>
 
@@ -105,6 +124,16 @@ td.nm{font:700 20px Caveat,cursive;color:var(--tx)}td.sm{font-size:12px;color:va
 .top .acts{gap:8px;flex-wrap:nowrap}
 .sync{font:13px "Courier Prime",monospace;color:var(--te,#1f7a78);margin:0 0 14px;padding:6px 10px;border-radius:8px;background:var(--teal2)}.sync.off,.sync.full,.sync.ro{background:#fde3df;color:#8f2b30}
 .mt{margin-top:16px}
+.howto h2{font-size:24px}
+.howto h3{font:700 17px "Courier Prime",monospace;margin:18px 0 6px;padding-top:12px;border-top:2px dashed #d8c9a6}
+.howto p,.howto li{font-size:15px;line-height:1.55}.howto p{margin:0 0 8px}
+.hgoal{font:700 24px/1.2 Caveat,cursive;color:var(--ink)}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.acts6{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.acts6 li{display:flex;gap:10px;align-items:flex-start}.acts6 svg{width:32px;height:32px;flex:none}
+.eqline{font:700 15px "Courier Prime",monospace;background:var(--teal2);border-radius:10px;padding:10px 12px}
+.tw2{margin:0;padding-left:20px;display:grid;gap:4px}
+
 .dpad{background:#bfe6e1;box-shadow:0 0 0 4px #e6ae36 inset,0 12px 34px rgba(0,0,0,.45);padding:20px 18px}
 .dhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .dstar{width:72px;height:72px;flex:none}.dbadge{display:inline-block;font:700 13px "Work Sans",sans-serif;background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;transform:rotate(-2deg);box-shadow:0 2px 0 #8f2b30}
