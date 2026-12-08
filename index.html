@@ -58,7 +58,7 @@ svg{display:block}
   </div>
   <div class="pad dpad" id="dailypad">
     <div class="dhead">
-      <svg class="dstar" viewBox="0 0 80 80" aria-hidden="true"><g class="spin" stroke-linecap="round"><g stroke="#ef8a2d" stroke-width="5"><path d="M40 4v20M40 56v20M4 40h20M56 40h20"/></g><g stroke="#e6ae36" stroke-width="4"><path d="M14.5 14.5l12 12M53.5 53.5l12 12M65.5 14.5l-12 12M26.5 53.5l-12 12"/></g></g><circle cx="40" cy="40" r="11" fill="#d4433b"/><circle cx="40" cy="40" r="5" fill="#f8f0dd"/></svg>
+      <svg class="dstar" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 66h72" stroke="#2b2622" stroke-width="3" stroke-linecap="round"/><polygon points="14,33 40,41 66,30 66,66 14,66" fill="#f8f0dd" stroke="#2b2622" stroke-width="2" stroke-linejoin="round"/><rect x="19" y="45" width="21" height="13" fill="#e6ae36" stroke="#2b2622" stroke-width="2"/><path d="M29.5 45v13" stroke="#2b2622" stroke-width="2"/><rect x="47" y="45" width="11" height="21" fill="#d4433b" stroke="#2b2622" stroke-width="2"/><circle cx="55.5" cy="56" r="1.3" fill="#2b2622"/><polygon points="8,24 40,34 72,20 72,27 40,41 8,31" fill="#1f7a78" stroke="#2b2622" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="61" r="6" fill="#5aa64a"/><circle cx="9" cy="62" r="4.5" fill="#72bf58"/></svg>
       <div><span class="dbadge">Daily challenge</span><h2>Today's neighbourhood</h2><div class="ddate" id="ddate"></div></div>
     </div>
     <div id="dailybox"></div>
@@ -107,9 +107,7 @@ td.nm{font:700 20px Caveat,cursive;color:var(--tx)}td.sm{font-size:12px;color:va
 .mt{margin-top:16px}
 .dpad{background:#bfe6e1;box-shadow:0 0 0 4px #e6ae36 inset,0 12px 34px rgba(0,0,0,.45);padding:20px 18px}
 .dhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.dstar{width:72px;height:72px;flex:none}.dstar .spin{transform-origin:40px 40px;animation:spin 18s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.dbadge{display:inline-block;font:700 13px "Work Sans",sans-serif;background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;transform:rotate(-2deg);box-shadow:0 2px 0 #8f2b30}
+.dstar{width:72px;height:72px;flex:none}.dbadge{display:inline-block;font:700 13px "Work Sans",sans-serif;background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;transform:rotate(-2deg);box-shadow:0 2px 0 #8f2b30}
 .dpad h2{font:700 26px/1.1 "Courier Prime",monospace;margin:6px 0 2px}
 .ddate{font:700 26px/1 Caveat,cursive;color:var(--ink)}
 .dpad .sub{color:#45605c}
