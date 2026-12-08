@@ -54,10 +54,20 @@ svg{display:block}
 <section id="setup">
   <div class="hero">
     <svg class="sg" viewBox="0 0 300 120" role="img" aria-label="Hello: Neighbourhood Builder sign"><use href="#sgn"/></svg>
-    <p class="lead">Plan a 1960s subdivision one lot at a time. Number your houses in order, then use parks, pools, fences and investments to build the best-value streets in town.</p>
+    <p class="lead">Plan a 1960s subdivision one lot at a time, then build the best-value streets in town.</p>
   </div>
-  <div class="pad">
-    <h2>Who's building?</h2>
+  <div class="pad dpad" id="dailypad">
+    <div class="dhead">
+      <svg class="dstar" viewBox="0 0 80 80" aria-hidden="true"><g class="spin" stroke-linecap="round"><g stroke="#ef8a2d" stroke-width="5"><path d="M40 4v20M40 56v20M4 40h20M56 40h20"/></g><g stroke="#e6ae36" stroke-width="4"><path d="M14.5 14.5l12 12M53.5 53.5l12 12M65.5 14.5l-12 12M26.5 53.5l-12 12"/></g></g><circle cx="40" cy="40" r="11" fill="#d4433b"/><circle cx="40" cy="40" r="5" fill="#f8f0dd"/></svg>
+      <div><span class="dbadge">Daily challenge</span><h2>Today's neighbourhood</h2><div class="ddate" id="ddate"></div></div>
+    </div>
+    <div id="dailybox"></div>
+    <div class="row"><input class="ln" id="dname" placeholder="Your name" maxlength="16" aria-label="Your name for the daily challenge"><button class="b pri dgo" data-a="dstart">Play today's challenge</button></div>
+    <p class="errn" id="dmsg" hidden></p>
+  </div>
+  <div class="pad mt">
+    <h2>Classic game</h2>
+    <p class="sub">Solo or pass-and-play with up to 4 players.</p>
     <div class="chips" id="nchips"><button class="chip on" data-a="n" data-x="1">Solo</button><button class="chip" data-a="n" data-x="2">2 players</button><button class="chip" data-a="n" data-x="3">3 players</button><button class="chip" data-a="n" data-x="4">4 players</button></div>
     <div id="names"><input id="nm0" placeholder="Player 1" maxlength="16" aria-label="Player 1 name"><input id="nm1" placeholder="Player 2" maxlength="16" aria-label="Player 2 name"><input id="nm2" placeholder="Player 3" maxlength="16" aria-label="Player 3 name"><input id="nm3" placeholder="Player 4" maxlength="16" aria-label="Player 4 name"></div>
     <div class="acts"><button class="b pri" data-a="start">Break ground</button><button class="b" data-a="resume" id="resume" hidden>Resume saved game</button><button class="b tl" data-a="stats">Stats &amp; high scores</button></div>
@@ -74,12 +84,6 @@ svg{display:block}
       <li>No card fits? Take a refusal. The game ends after the round in which someone completes all 3 plans, takes a 3rd refusal, or fills every lot.</li>
       <li><b>Daily and challenge games</b> use two tweaks: a completed city plan always scores its higher value, and pylons score 1 for 1–3 used, 4 for 4–6 and 7 for 7–9.</li>
     </ul></details>
-  </div>
-  <div class="pad mt" id="dailypad">
-    <h2>Daily neighbourhood</h2>
-    <div id="dailybox"></div>
-    <div class="row"><input class="ln" id="dname" placeholder="Your name" maxlength="16" aria-label="Your name for the daily game"><button class="b pri" data-a="dstart">Play today's game</button></div>
-    <p class="errn" id="dmsg" hidden></p>
   </div>
   <div class="pad mt">
     <h2>Challenge friends</h2>
@@ -100,7 +104,17 @@ td.nm{font:700 20px Caveat,cursive;color:var(--tx)}td.sm{font-size:12px;color:va
 .recent{display:grid;gap:8px}.rg{border-bottom:1px dashed #c9b994;padding:6px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.rg small{font:12px "Courier Prime",monospace;color:var(--mut);flex-basis:100%}.rg span{font:700 19px Caveat,cursive;color:var(--ink)}.rg span.w{color:var(--red)}
 .top .acts{gap:8px;flex-wrap:nowrap}
 .sync{font:13px "Courier Prime",monospace;color:var(--te,#1f7a78);margin:0 0 14px;padding:6px 10px;border-radius:8px;background:var(--teal2)}.sync.off,.sync.full,.sync.ro{background:#fde3df;color:#8f2b30}
-.mt{margin-top:16px}.sub{font:14px/1.5 "Courier Prime",monospace;color:var(--mut);margin:0 0 10px}.sub b{color:var(--tx)}
+.mt{margin-top:16px}
+.dpad{background:#bfe6e1;box-shadow:0 0 0 4px #e6ae36 inset,0 12px 34px rgba(0,0,0,.45);padding:20px 18px}
+.dhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.dstar{width:72px;height:72px;flex:none}.dstar .spin{transform-origin:40px 40px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dbadge{display:inline-block;font:700 13px "Work Sans",sans-serif;background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;transform:rotate(-2deg);box-shadow:0 2px 0 #8f2b30}
+.dpad h2{font:700 26px/1.1 "Courier Prime",monospace;margin:6px 0 2px}
+.ddate{font:700 26px/1 Caveat,cursive;color:var(--ink)}
+.dpad .sub{color:#45605c}
+.dgo{min-height:50px;font-size:16px;padding:0 22px}
+@media(max-width:420px){.dgo{flex:1 1 100%}}.sub{font:14px/1.5 "Courier Prime",monospace;color:var(--mut);margin:0 0 10px}.sub b{color:var(--tx)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
 .ln{font:700 22px Caveat,cursive;color:var(--ink);min-height:44px;padding:0 10px;border:0;border-bottom:2px dashed #b9a988;background:transparent;flex:1 1 160px;max-width:100%}
 textarea.ln{font:15px/1.4 "Courier Prime",monospace;color:var(--tx);border:1.5px dashed #b9a988;border-radius:6px;padding:8px;width:100%;resize:none}
@@ -536,8 +550,9 @@ async function loadDaily(force){if(!NET)return;const date=today();if(!force&&ui.
  ui.daily={st:ui.daily&&ui.daily.date===date?ui.daily.st:'load',rows:ui.daily&&ui.daily.date===date?ui.daily.rows:[],count:0,date,at:Date.now()};renderDaily();
  try{const b=await dailyBoard(date);ui.daily={st:'ok',rows:b.top,count:b.count,date,at:Date.now()}}catch(e){ui.daily={st:'err',rows:[],date,at:Date.now()}}renderDaily()}
 function lbTable(rows,act,meName){ui.lb=ui.lb||{};ui.lb[act]=rows;return`<div class="scroll"><table class="lb"><tbody>${rows.map((r,i)=>`<tr class="${meName&&nk(r.n)===nk(meName)?'me':''}"><td><span class="rk${i<3?' g'+(i+1):''}">${i+1}</span></td><td class="nm">${esc(r.n)}</td><td class="hw">${num_(r.t)}</td><td style="text-align:right">${r.b?`<button class="vb" data-a="${act}" data-x="${i}">Board</button>`:''}</td></tr>`).join('')}</tbody></table></div>`}
-function renderDaily(){const el=$('#dailybox');if(!el||G)return;const date=today(),d=ui.daily;
- let h=`<p class="sub">${fdLong(date)} · same cards for everyone · one try per name</p>`;
+function untilNew(){try{const pr=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const h=+pr.find(x=>x.type==='hour').value,m=+pr.find(x=>x.type==='minute').value;const left=24*60-(h*60+m);return`${Math.floor(left/60)}h ${left%60}m`}catch(e){return''}}
+function renderDaily(){const el=$('#dailybox');if(!el||G)return;const date=today(),d=ui.daily;const dd=$('#ddate');if(dd)dd.textContent=fdLong(date);
+ let h=`<p class="sub">Same cards for everyone today · one try per name${untilNew()?` · new challenge in ${untilNew()}`:''}</p>`;
  if(!NET)h+=`<p class="sub">${ui.netTried?(ui.nodb?'The scoreboard database is not connected yet.':'The daily game needs an internet connection.'):'Connecting…'}</p>`;
  else if(!d||d.st==='load')h+=`<p class="sub">Loading today's scores…</p>`;
  else if(d.st==='err')h+=`<p class="sub">Couldn't load today's scores.</p>`;
