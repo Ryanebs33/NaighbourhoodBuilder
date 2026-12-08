@@ -78,8 +78,8 @@ svg{display:block}
     <div class="row"><input class="ln code-in" id="ccode" placeholder="ABC123" maxlength="6" aria-label="Challenge code" autocapitalize="characters"><button class="b tl" data-a="copen">Open a challenge</button></div>
     <p class="errn" id="cmsg" hidden></p>
   </div>
-  <div class="pad mt howto" id="howto">
-    <h2>How to play</h2>
+  <details class="pad mt howto" id="howto">
+    <summary><h2>How to play</h2><span class="tog" aria-hidden="true"></span></summary>
     <p class="hgoal">Build three streets of houses and score the most points by the end of the game.</p>
     <ol class="steps">
       <li><b>Pick a card.</b> Each round, three cards turn over. Each one is a house number (1–15) paired with an action. Choose one pair. In pass-and-play, everyone uses the same three cards that round.</li>
@@ -109,7 +109,7 @@ svg{display:block}
       <li>Pylons score on your own count: 1–3 used is 1 point, 4–6 is 4 and 7–9 is 7.</li>
     </ul>
     <p class="sub">Solo classic games score pylons on your own count too: 2–3 used is 1 point, 4–5 is 4, 6 or more is 7.</p>
-  </div>
+  </details>
 </section>
 
 <style>
@@ -124,7 +124,14 @@ td.nm{font:700 20px Caveat,cursive;color:var(--tx)}td.sm{font-size:12px;color:va
 .top .acts{gap:8px;flex-wrap:nowrap}
 .sync{font:13px "Courier Prime",monospace;color:var(--te,#1f7a78);margin:0 0 14px;padding:6px 10px;border-radius:8px;background:var(--teal2)}.sync.off,.sync.full,.sync.ro{background:#fde3df;color:#8f2b30}
 .mt{margin-top:16px}
-.howto h2{font-size:24px}
+.howto h2{font-size:24px;margin:0}
+.howto summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.howto summary::-webkit-details-marker{display:none}
+.tog{width:34px;height:34px;border-radius:50%;background:var(--teal);border:2px solid var(--tx);position:relative;flex:none;transition:transform .2s}
+.tog::before,.tog::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2.5px;background:var(--tx);transform:translate(-50%,-50%)}
+.tog::after{transform:translate(-50%,-50%) rotate(90deg)}
+.howto[open] .tog{transform:rotate(45deg)}
+.howto[open] summary{margin-bottom:8px}
 .howto h3{font:700 17px "Courier Prime",monospace;margin:18px 0 6px;padding-top:12px;border-top:2px dashed #d8c9a6}
 .howto p,.howto li{font-size:15px;line-height:1.55}.howto p{margin:0 0 8px}
 .hgoal{font:700 24px/1.2 Caveat,cursive;color:var(--ink)}
