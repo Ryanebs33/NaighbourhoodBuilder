@@ -124,6 +124,7 @@ td.nm{font:700 20px Caveat,cursive;color:var(--tx)}td.sm{font-size:12px;color:va
 .top .acts{gap:8px;flex-wrap:nowrap}
 .sync{font:13px "Courier Prime",monospace;color:var(--te,#1f7a78);margin:0 0 14px;padding:6px 10px;border-radius:8px;background:var(--teal2)}.sync.off,.sync.full,.sync.ro{background:#fde3df;color:#8f2b30}
 .mt{margin-top:16px}
+.ovc .savenote{font:700 14px "Courier Prime",monospace;color:#2d7a4b;margin:0}.ovc .savenote.off{color:#a3343a}
 .howto h2{font-size:24px;margin:0}
 .howto summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 .howto summary::-webkit-details-marker{display:none}
@@ -415,15 +416,19 @@ const lput=(k,a)=>{try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}};
 const okGame=g=>g&&typeof g.id==='string'&&typeof g.d==='number'&&Array.isArray(g.ps)&&g.ps.length>0&&g.ps.every(p=>p&&typeof p.n==='string'&&typeof p.t==='number');
 function getStats(){const m=new Map();STATS.forEach(g=>m.set(g.id,g));lget(PKEY).forEach(g=>{if(!m.has(g.id))m.set(g.id,g)});return[...m.values()].filter(okGame).map(g=>({...g,w:Array.isArray(g.w)?g.w:[]})).sort((a,b)=>a.d-b.d)}
 async function flush(){if(!NET||flushing)return;flushing=true;
- for(const g of lget(PKEY)){try{if(NET==='web'){await jpost({type:'game',g});if(!STATS.some(x=>x.id===g.id))STATS=[g,...STATS]}else await DB.collection('nb').doc(g.id).set(g);lput(PKEY,lget(PKEY).filter(x=>x.id!==g.id))}catch(e){if(e&&e.code==='quota_exceeded')ui.sync='full';else if(e&&e.code==='invalid_argument')ui.sync='ro';break}}
- flushing=false;rs()}
+ for(const g of lget(PKEY)){try{if(NET==='web'){await jpost({type:'game',g});if(!STATS.some(x=>x.id===g.id))STATS=[g,...STATS]}else await DB.collection('nb').doc(g.id).set(g);lput(PKEY,lget(PKEY).filter(x=>x.id!==g.id))}catch(e){if(e&&e.code==='quota_exceeded')ui.sync='full';else if(e&&e.code==='invalid_argument')ui.sync='ro';else if(e&&e.code==='bad'){lput(PKEY,lget(PKEY).filter(x=>x.id!==g.id));continue}break}}
+ flushing=false;rs();if(G&&G.over&&!ui.vw)render()}
+function retryNet(){if(NET||ui.retryT)return;ui.retryT=setTimeout(async()=>{ui.retryT=null;if(NET)return;if(await tryWeb()&&NET==='web'){ui.sync='ok';ui.nodb=false;ui.netTried=true;await loadWebGames();flush();afterConnect();if(!G||G.over)render()}else retryNet()},15000)}
+setInterval(()=>{if(NET&&lget(PKEY).length)flush()},30000);
+window.addEventListener('online',()=>{if(NET)flush();else retryNet()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(NET){if(lget(PKEY).length)flush();if(!G)loadDaily()}else retryNet()});
 const rs=()=>{if(ui.view==='stats')render()};
 async function connect(){
  const old=lget(SKEY);if(old.length){const q=lget(PKEY);old.forEach(g=>{const id='g'+g.d;if(!q.some(x=>x.id===id))q.push({...g,id})});lput(PKEY,q);try{localStorage.removeItem(SKEY)}catch(e){}}
- if(await tryWeb()){ui.netTried=true;if(NET==='web'){ui.sync='ok';await loadWebGames();flush();afterConnect()}else{ui.sync='off';rs();render()}return}
+ if(await tryWeb()){ui.netTried=true;if(NET==='web'){ui.sync='ok';await loadWebGames();flush();afterConnect()}else{ui.sync='off';rs();render();retryNet()}return}
  for(let i=0;i<100&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
  let c=null;try{c=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
- if(!c){ui.sync='off';ui.netTried=true;rs();if(!G)render();return}
+ if(!c){ui.sync='off';ui.netTried=true;rs();if(!G)render();if(/^https?:/.test(location.protocol))retryNet();return}
  DB=c;NET='art';ui.netTried=true;const tm=setTimeout(()=>{if(ui.sync==='wait'){ui.sync='slow';rs()}},10000);
  try{DB.collection('nb').onSnapshot(sn=>{STATS=sn.docs.map(d=>({...d.data(),id:d.id}));if(!sn.metadata.fromCache&&ui.sync!=='ok'&&ui.sync!=='full'&&ui.sync!=='ro'){clearTimeout(tm);ui.sync='ok';flush()}rs()},()=>{clearTimeout(tm);ui.sync='off';rs()})}catch(e){ui.sync='off'}
  flush();rs();afterConnect()}
@@ -431,7 +436,8 @@ async function resetAll(){lput(PKEY,[]);let fail=false;if(DB)for(const g of[...S
 function record(){const ps=G.players.map(x=>makeRec(x,G.plans,MOD()));
  const top=Math.max(...ps.map(p=>p.t)),prev=getStats().flatMap(g=>g.ps.map(p=>p.t)),d=Date.now();
  G.hi={top,rank:1+prev.filter(t=>t>top).length,first:!prev.length,beat:prev.length&&top>Math.max(...prev)};
- lput(PKEY,[...lget(PKEY),{id:'g'+d+Math.random().toString(36).slice(2,6),d,r:G.round,pl:G.plans.slice(),mode:G.mode||'classic',ps,w:ps.length>1?ps.filter(p=>p.t===top).map(p=>p.n):[]}]);flush()}
+ const gid='g'+d+Math.random().toString(36).slice(2,6);G.recId=gid;lput(PKEY,[...lget(PKEY),{id:gid,d,r:G.round,pl:G.plans.slice(),mode:G.mode||'classic',ps,w:ps.length>1?ps.filter(p=>p.t===top).map(p=>p.n):[]}]);flush()}
+function saveNote(){if(!G||!G.recId)return'';const p=lget(PKEY).some(x=>x.id===G.recId);return`<p class="savenote${p&&!NET?' off':''}">${!p?'✓ Saved to stats':NET?'Saving to stats…':'Saved on this device. It will upload to the stats as soon as the scoreboard connects.'}</p>`}
 function hiNote(){const h=G.hi;if(!h||h.first)return'';if(h.beat)return'<div class="newhi">New all-time high score!</div>';if(h.rank<=10)return`<div class="newhi">#${h.rank} on the high score list</div>`;return''}
 const fd=d=>{const x=new Date(d);return x.toLocaleDateString(undefined,x.getFullYear()===new Date().getFullYear()?{month:'short',day:'numeric'}:{month:'short',day:'numeric',year:'2-digit'})};
 const mode=(n,md)=>md==='daily'?'Daily':md==='challenge'?'Chal.':n===1?'Solo':n+'P';
@@ -676,7 +682,7 @@ function render(){renderViewer();const cv=ui.view==='chal';$('#chal').hidden=!cv
  const ov=$('#ov');
  if(G.over){const rows=G.players.map(x=>({x,s:score(x)})).sort((a,b)=>b.s.total-a.s.total);const L=[['City plans','plans'],['Parks','parks'],['Pools','pools'],['Pylons','pylons'],['Neighbourhoods','est'],['Extensions','ext',1],['Refusals','ref',1]];
   const tie=multi&&rows[1].s.total===rows[0].s.total;
-  ov.innerHTML=`<div class="ovc"><span class="stamp">APPROVED</span>${hiNote()}<h2>${G.mode==='daily'?`Daily neighbourhood · ${fdLong(G.date,1)}`:G.mode==='challenge'?`Challenge from ${esc(G.cfrom)}`:!multi?'Neighbourhood complete':tie?"It's a tie!":'Top planner'}</h2>${multi&&!tie?`<div class="who">${esc(rows[0].x.name)}</div>`:''}<p>${multi?`Final score ${rows[0].s.total}.`:`You scored ${rows[0].s.total} points.`}</p><div class="scroll"><table><thead><tr><th></th>${rows.map(r=>`<th>${esc(r.x.name)}</th>`).join('')}</tr></thead><tbody>${L.map(([l,k,neg])=>`<tr><td>${l}</td>${rows.map(r=>`<td class="hw">${neg&&r.s[k]?'−':''}${r.s[k]}</td>`).join('')}</tr>`).join('')}<tr class="t"><td>Total</td>${rows.map(r=>`<td class="hw">${r.s.total}</td>`).join('')}</tr></tbody></table></div>${endPanel()}<div class="acts" style="justify-content:center"><button class="b pri" data-a="again">New game</button><button class="b tl" data-a="vend">Review boards</button>${NET?`<button class="b" data-a="cmk">Challenge a friend</button>`:''}${G.mode==='daily'&&NET==='web'?`<button class="b" data-a="dshare">Share result</button>`:''}<button class="b" data-a="stats">See stats</button></div>${sharePanel()}</div>`;ov.hidden=false}
+  ov.innerHTML=`<div class="ovc"><span class="stamp">APPROVED</span>${hiNote()}${saveNote()}<h2>${G.mode==='daily'?`Daily neighbourhood · ${fdLong(G.date,1)}`:G.mode==='challenge'?`Challenge from ${esc(G.cfrom)}`:!multi?'Neighbourhood complete':tie?"It's a tie!":'Top planner'}</h2>${multi&&!tie?`<div class="who">${esc(rows[0].x.name)}</div>`:''}<p>${multi?`Final score ${rows[0].s.total}.`:`You scored ${rows[0].s.total} points.`}</p><div class="scroll"><table><thead><tr><th></th>${rows.map(r=>`<th>${esc(r.x.name)}</th>`).join('')}</tr></thead><tbody>${L.map(([l,k,neg])=>`<tr><td>${l}</td>${rows.map(r=>`<td class="hw">${neg&&r.s[k]?'−':''}${r.s[k]}</td>`).join('')}</tr>`).join('')}<tr class="t"><td>Total</td>${rows.map(r=>`<td class="hw">${r.s.total}</td>`).join('')}</tr></tbody></table></div>${endPanel()}<div class="acts" style="justify-content:center"><button class="b pri" data-a="again">New game</button><button class="b tl" data-a="vend">Review boards</button>${NET?`<button class="b" data-a="cmk">Challenge a friend</button>`:''}${G.mode==='daily'&&NET==='web'?`<button class="b" data-a="dshare">Share result</button>`:''}<button class="b" data-a="stats">See stats</button></div>${sharePanel()}</div>`;ov.hidden=false}
  else if(ui.pass){ov.innerHTML=`<div class="ovc"><p>Round ${G.round} · pass the sheet to</p><div class="who">${esc(p.name)}</div><button class="b pri" data-a="go">Start ${esc(p.name)}'s turn</button></div>`;ov.hidden=false}
  else{ov.hidden=true;ov.innerHTML=''}}
 
