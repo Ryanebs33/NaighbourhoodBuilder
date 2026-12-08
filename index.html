@@ -64,6 +64,7 @@ svg{display:block}
     <div id="dailybox"></div>
     <div class="row"><input class="ln" id="dname" placeholder="Your name" maxlength="16" aria-label="Your name for the daily challenge"><button class="b pri dgo" data-a="dstart">Play today's challenge</button></div>
     <p class="errn" id="dmsg" hidden></p>
+    <div id="dailylb"></div>
   </div>
   <div class="pad mt">
     <h2>Classic game</h2>
@@ -152,7 +153,12 @@ td.nm{font:700 20px Caveat,cursive;color:var(--tx)}td.sm{font-size:12px;color:va
 .lbcard .lbh{margin:4px 0 4px}.lbcard .lbn{margin:6px 0 4px;font-size:13px}
 .top5 .rk.g4,.top5 .rk.g5{background:#e7dcc3}
 .top5 tr.open td{color:#9a8f7c}.top5 tr.open .nm{font:600 15px "Courier Prime",monospace;color:#9a8f7c}.top5 tr.open .rk{opacity:.55}
-.top5 td{height:40px}
+.top5 td{height:40px}.top5{table-layout:fixed;width:100%}.top5 td.bt{text-align:right}
+.more5 summary{cursor:pointer;list-style:none;font:700 14px "Courier Prime",monospace;color:var(--ink);min-height:40px;display:flex;align-items:center;gap:6px}
+.more5 summary::-webkit-details-marker{display:none}
+.more5 summary::after{content:'';width:8px;height:8px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:-4px 0 0 4px;transition:transform .2s}
+.more5[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+#dailylb .lbcard{margin:14px 0 0}
 table.lb td.nm{text-align:left;width:100%;padding-left:10px}table.lb td.hw{padding-right:12px}
 .dgo{min-height:50px;font-size:16px;padding:0 22px}
 @media(max-width:420px){.dgo{flex:1 1 100%}}.sub{font:14px/1.5 "Courier Prime",monospace;color:var(--mut);margin:0 0 10px}.sub b{color:var(--tx)}
@@ -597,14 +603,15 @@ async function loadDaily(force){if(!NET)return;const date=today();if(!force&&ui.
  try{const b=await dailyBoard(date);ui.daily={st:'ok',rows:b.top,count:b.count,date,at:Date.now()}}catch(e){ui.daily={st:'err',rows:[],date,at:Date.now()}}renderDaily()}
 function lbTable(rows,act,meName){ui.lb=ui.lb||{};ui.lb[act]=rows;return`<div class="scroll"><table class="lb"><tbody>${rows.map((r,i)=>`<tr class="${meName&&nk(r.n)===nk(meName)?'me':''}"><td><span class="rk${i<3?' g'+(i+1):''}">${i+1}</span></td><td class="nm">${esc(r.n)}</td><td class="hw">${num_(r.t)}</td><td style="text-align:right">${r.b?`<button class="vb" data-a="${act}" data-x="${i}">Board</button>`:''}</td></tr>`).join('')}</tbody></table></div>`}
 function untilNew(){try{const pr=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const h=+pr.find(x=>x.type==='hour').value,m=+pr.find(x=>x.type==='minute').value;const left=24*60-(h*60+m);return`${Math.floor(left/60)}h ${left%60}m`}catch(e){return''}}
-function topFive(rows){ui.lb=ui.lb||{};ui.lb.vlbD=rows;let o='';for(let i=0;i<5;i++){const r=rows[i];
- o+=r?`<tr><td><span class="rk g${i+1}">${i+1}</span></td><td class="nm">${esc(r.n)}</td><td class="hw">${num_(r.t)}</td><td style="text-align:right">${r.b?`<button class="vb" data-a="vlbD" data-x="${i}">Board</button>`:''}</td></tr>`
- :`<tr class="open"><td><span class="rk${i<3?' g'+(i+1):''}">${i+1}</span></td><td class="nm">${i===rows.length?'Open spot':'—'}</td><td class="hw">–</td><td></td></tr>`}
- return`<div class="scroll"><table class="lb top5"><tbody>${o}</tbody></table></div>`}
+function topFive(rows){ui.lb=ui.lb||{};ui.lb.vlbD=rows;
+ const row=i=>{const r=rows[i];return r?`<tr><td><span class="rk g${i+1}">${i+1}</span></td><td class="nm">${esc(r.n)}</td><td class="hw">${num_(r.t)}</td><td class="bt">${r.b?`<button class="vb" data-a="vlbD" data-x="${i}">Board</button>`:''}</td></tr>`
+  :`<tr class="open"><td><span class="rk${i<3?' g'+(i+1):''}">${i+1}</span></td><td class="nm">${i===rows.length?'Open spot':'—'}</td><td class="hw">–</td><td class="bt"></td></tr>`};
+ const tb=a=>`<table class="lb top5"><colgroup><col style="width:40px"><col><col style="width:52px"><col style="width:76px"></colgroup><tbody>${a.map(row).join('')}</tbody></table>`;
+ return`${tb([0])}<details class="more5" id="more5"${ui.more5?' open':''}><summary>${ui.more5?'Hide':'Show'} 2nd to 5th place</summary>${tb([1,2,3,4])}</details>`}
 function renderDaily(){const el=$('#dailybox');if(!el||G)return;const date=today(),d=ui.daily;const dd=$('#ddate');if(dd)dd.textContent=fdLong(date);
  let h=`<p class="sub">Same cards for everyone today · one try per name${untilNew()?` · new challenge in ${untilNew()}`:''}</p>`;
  const rows=d&&d.st==='ok'?d.rows:[],note=!NET?(ui.netTried?(ui.nodb?'The scoreboard database is not connected yet.':'The daily challenge needs an internet connection.'):'Connecting to the scoreboard…'):!d||d.st==='load'?"Loading today's scores…":d.st==='err'?"Couldn't load today's scores.":d.count?`${d.count} player${d.count===1?'':'s'} so far today`:'No scores yet today. Be the first!';
- h+=`<div class="lbcard"><h3 class="lbh">Today's top 5</h3>${topFive(rows)}<p class="sub lbn">${note}</p></div>`;
+ const lbel=$('#dailylb');if(lbel)lbel.innerHTML=`<div class="lbcard"><h3 class="lbh">Today's top 5</h3>${topFive(rows)}<p class="sub lbn">${note}</p></div>`;
  const mine=myDaily(date);if(mine.length)h+=`<p class="sub">Played on this device today: ${mine.map(m=>`${esc(m.n)} ${num_(m.t)}`).join(', ')}</p>`;
  el.innerHTML=h;const dm=$('#dmsg');dm.textContent=ui.dmsg||'';dm.hidden=!ui.dmsg;const dn=$('#dname');if(dn&&!dn.value&&!dn.dataset.t){dn.value=myName();dn.dataset.t=1}}
 // ---- challenge screen ----
@@ -686,6 +693,7 @@ function render(){renderViewer();const cv=ui.view==='chal';$('#chal').hidden=!cv
  else if(ui.pass){ov.innerHTML=`<div class="ovc"><p>Round ${G.round} · pass the sheet to</p><div class="who">${esc(p.name)}</div><button class="b pri" data-a="go">Start ${esc(p.name)}'s turn</button></div>`;ov.hidden=false}
  else{ov.hidden=true;ov.innerHTML=''}}
 
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='more5'){ui.more5=e.target.open;const sm=e.target.querySelector('summary');if(sm)sm.textContent=(ui.more5?'Hide':'Show')+' 2nd to 5th place'}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,x=+b.dataset.x,y=+b.dataset.y;
  if(a==='n'){ui.n=x;renderSetup();return}
  if(a==='start'){const names=[];for(let i=0;i<ui.n;i++)names.push($('#nm'+i).value.trim()||'Player '+(i+1));
