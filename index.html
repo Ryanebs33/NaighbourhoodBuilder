@@ -51,7 +51,50 @@ svg{display:block}
 .rules ul{font:15px/1.55 "Courier Prime",monospace;padding-left:20px;margin:6px 0 0}.rules li{margin-bottom:6px}
 </style>
 <div class="wrap">
+<style>
+#title{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 0 28px;gap:14px}
+#title .tsg{width:min(94vw,500px)}
+.scene{width:min(94vw,560px);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45);background:var(--paper)}
+.scene svg{width:100%;height:auto}
+.car{animation:drive 12s linear infinite}@keyframes drive{from{transform:translateX(-70px)}to{transform:translateX(370px)}}
+.ttag{font:700 26px/1.2 Caveat,cursive;color:#ffd98a;margin:0;max-width:30ch}
+.tlead{font:15px/1.4 "Courier Prime",monospace;color:#e9dcc2;margin:0;min-height:1.4em}
+.tlead b{color:#fff}
+.tbtns{display:grid;gap:10px;width:min(92vw,360px)}
+.tbtns .b{width:100%;min-height:50px;font-size:16px}
+.tbtns .big{min-height:58px;font-size:18px}
+.tsmall{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tsmall .b{width:auto;flex:1 1 140px;min-height:44px;font-size:14px}
+.backtitle{background:none;border:0;color:#e9dcc2;font:700 14px "Courier Prime",monospace;min-height:44px;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px}
+</style>
+<section id="title" hidden>
+  <svg class="tsg" viewBox="0 0 300 120" role="img" aria-label="Hello: Neighbourhood Builder"><use href="#sgn"/></svg>
+  <div class="scene"><svg viewBox="0 0 360 200" role="img" aria-label="A 1960s street with three houses, a palm tree and a car">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8d1"/><stop offset="1" stop-color="#f6dc9c"/></linearGradient></defs>
+    <rect width="360" height="200" fill="url(#sky)"/>
+    <g stroke="#ef8a2d" stroke-width="4" stroke-linecap="round"><path d="M282 14v14M282 96v14M234 62h14M316 62h14M248 28l10 10M306 86l10 10M316 28l-10 10M258 86l-10 10"/></g>
+    <circle cx="282" cy="62" r="30" fill="#e6ae36"/>
+    <path d="M0 132q60-18 120-6t120-4 120 6v72H0z" fill="#6ca84a"/>
+    <rect y="146" width="360" height="54" fill="#82bd5a"/>
+    <g><polygon points="22,104 70,96 118,104 118,148 22,148" fill="#f8f0dd" stroke="#2b2622" stroke-width="2"/><rect x="32" y="114" width="34" height="18" fill="#e6ae36" stroke="#2b2622" stroke-width="2"/><path d="M49 114v18" stroke="#2b2622" stroke-width="2"/><rect x="84" y="118" width="14" height="30" fill="#d4433b" stroke="#2b2622" stroke-width="2"/><polygon points="14,92 70,106 126,90 126,99 70,115 14,101" fill="#1f7a78" stroke="#2b2622" stroke-width="2" stroke-linejoin="round"/></g>
+    <g><path d="M150 148q-4-34 8-58" stroke="#7a5a33" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#3f8f3c"><path d="M158 90q-20-10-34 4q18-4 34-4z"/><path d="M158 90q18-14 34-4q-18 0-34 4z"/><path d="M158 90q-6-18-22-20q12 8 22 20z"/><path d="M158 90q10-18 26-16q-14 6-26 16z"/></g></g>
+    <g><polygon points="205,66 245,148 165,148" fill="#d6cfe5" stroke="#2b2622" stroke-width="2" stroke-linejoin="round"/><polygon points="205,84 232,148 178,148" fill="#f8f0dd" stroke="#2b2622" stroke-width="2"/><rect x="195" y="116" width="20" height="32" fill="#e6ae36" stroke="#2b2622" stroke-width="2"/><path d="M205 116v32M195 132h20" stroke="#2b2622" stroke-width="1.5"/></g>
+    <g><rect x="256" y="110" width="90" height="38" fill="#f8f0dd" stroke="#2b2622" stroke-width="2"/><rect x="250" y="102" width="102" height="9" fill="#e6c3cd" stroke="#2b2622" stroke-width="2"/><rect x="264" y="118" width="40" height="22" fill="#9fd8d1" stroke="#2b2622" stroke-width="2"/><path d="M277 118v22M290 118v22" stroke="#2b2622" stroke-width="1.5"/><rect x="316" y="120" width="14" height="28" fill="#ef8a2d" stroke="#2b2622" stroke-width="2"/></g>
+    <ellipse cx="300" cy="160" rx="26" ry="6" fill="#5bbbe9" stroke="#fff" stroke-width="2"/>
+    <rect y="170" width="360" height="22" fill="#5d646d"/><path d="M0 181h360" stroke="#f1d36b" stroke-width="2.5" stroke-dasharray="14 12"/>
+    <g class="car"><rect x="10" y="166" width="56" height="14" rx="7" fill="#5cc0b5" stroke="#2b2622" stroke-width="2"/><path d="M22 166q6-12 14-12h10q8 0 12 12z" fill="#5cc0b5" stroke="#2b2622" stroke-width="2"/><path d="M28 165q4-8 9-8h7v8zM48 165v-8h3q5 0 7 8z" fill="#cdece8"/><circle cx="24" cy="182" r="6" fill="#2b2622"/><circle cx="54" cy="182" r="6" fill="#2b2622"/><circle cx="24" cy="182" r="2.5" fill="#cfd5dc"/><circle cx="54" cy="182" r="2.5" fill="#cfd5dc"/></g>
+  </svg></div>
+  <p class="ttag">Plan a 1960s neighbourhood, one lot at a time.</p>
+  <p class="tlead" id="tlead"></p>
+  <div class="tbtns">
+    <button class="b pri big" data-a="tdaily">Play today's challenge</button>
+    <button class="b tl" data-a="tresume" id="tresume" hidden>Resume your game</button>
+    <button class="b" data-a="tclassic">Classic game</button>
+    <div class="tsmall"><button class="b" data-a="stats">Stats &amp; high scores</button><button class="b" data-a="thow">How to play</button></div>
+  </div>
+</section>
 <section id="setup">
+  <button class="backtitle" data-a="ttitle">← Title screen</button>
   <div class="hero">
     <svg class="sg" viewBox="0 0 300 120" role="img" aria-label="Hello: Neighbourhood Builder sign"><use href="#sgn"/></svg>
     <p class="lead">Plan a 1960s subdivision one lot at a time, then build the best-value streets in town.</p>
@@ -66,7 +109,7 @@ svg{display:block}
     <p class="errn" id="dmsg" hidden></p>
     <div id="dailylb"></div>
   </div>
-  <div class="pad mt">
+  <div class="pad mt" id="classicpad">
     <h2>Classic game</h2>
     <p class="sub">Solo or pass-and-play with up to 4 players.</p>
     <div class="chips" id="nchips"><button class="chip on" data-a="n" data-x="1">Solo</button><button class="chip" data-a="n" data-x="2">2 players</button><button class="chip" data-a="n" data-x="3">3 players</button><button class="chip" data-a="n" data-x="4">4 players</button></div>
@@ -585,7 +628,7 @@ async function chalGet(id){if(NET==='web'){const j=await jget('c='+encodeURIComp
 async function chalResult(id,rec){if(NET==='web'){await jpost({type:'cres',id,rec});return}
  if(NET!=='art')throw errc('offline');const ref=DB.collection('nbc').doc(id);const sn=await ref.get();if(!sn.exists)throw errc('notfound');if((sn.data().results||{})[nk(rec.n)])throw errc('taken');await ref.update({results:{[nk(rec.n)]:rec}})}
 // ---- starting games ----
-function newGame(names,mode,seed,extra){G=Object.assign({players:names.map(newPlayer),piles:[],combos:[],round:1,cur:0,plans:[],claimR:[null,null,null],over:false,mode,seed:seed>>>0,rs:seed>>>0},extra||{});
+function newGame(names,mode,seed,extra){ui.entered=true;G=Object.assign({players:names.map(newPlayer),piles:[],combos:[],round:1,cur:0,plans:[],claimR:[null,null,null],over:false,mode,seed:seed>>>0,rs:seed>>>0},extra||{});
  G.plans=[0,1,2].map(()=>Math.floor(rnd()*6));G.piles=deal();flip();freshTurn();ui.pass=names.length>1;ui.end=null;ui.share=null;ui.view=null;save();render();scrollTo(0,0)}
 const randSeed=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch(e){return Math.floor(Math.random()*4294967295)}};
 const myName=()=>{try{return localStorage.getItem('hnbName')||''}catch(e){return''}};
@@ -608,7 +651,11 @@ function topFive(rows){ui.lb=ui.lb||{};ui.lb.vlbD=rows;
   :`<tr class="open"><td><span class="rk${i<3?' g'+(i+1):''}">${i+1}</span></td><td class="nm">${i===rows.length?'Open spot':'—'}</td><td class="hw">–</td><td class="bt"></td></tr>`};
  const tb=a=>`<table class="lb top5"><colgroup><col style="width:40px"><col><col style="width:52px"><col style="width:76px"></colgroup><tbody>${a.map(row).join('')}</tbody></table>`;
  return`${tb([0])}<details class="more5" id="more5"${ui.more5?' open':''}><summary>${ui.more5?'Hide':'Show'} 2nd to 5th place</summary>${tb([1,2,3,4])}</details>`}
-function renderDaily(){const el=$('#dailybox');if(!el||G)return;const date=today(),d=ui.daily;const dd=$('#ddate');if(dd)dd.textContent=fdLong(date);
+function renderTitle(){const el=$('#tlead');if(!el)return;const d=ui.daily,top=d&&d.st==='ok'&&d.rows[0];
+ el.innerHTML=top?`Today's leader: <b>${esc(top.n)}</b> with <b>${num_(top.t)}</b> points`:d&&d.st==='ok'?`Today's challenge is open. Be the first on the board.`:NET||!ui.netTried?`A new daily challenge every day.`:'';
+ const r=$('#tresume');if(r)r.hidden=!load()}
+function enter(sel,open){ui.entered=true;render();setTimeout(()=>{const t=$(sel);if(!t)return;if(open)t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+function renderDaily(){renderTitle();const el=$('#dailybox');if(!el||G)return;const date=today(),d=ui.daily;const dd=$('#ddate');if(dd)dd.textContent=fdLong(date);
  let h=`<p class="sub">Same cards for everyone today · one try per name${untilNew()?` · new challenge in ${untilNew()}`:''}</p>`;
  const rows=d&&d.st==='ok'?d.rows:[],note=!NET?(ui.netTried?(ui.nodb?'The scoreboard database is not connected yet.':'The daily challenge needs an internet connection.'):'Connecting to the scoreboard…'):!d||d.st==='load'?"Loading today's scores…":d.st==='err'?"Couldn't load today's scores.":d.count?`${d.count} player${d.count===1?'':'s'} so far today`:'No scores yet today. Be the first!';
  const lbel=$('#dailylb');if(lbel)lbel.innerHTML=`<div class="lbcard"><h3 class="lbh">Today's top 5</h3>${topFive(rows)}<p class="sub lbn">${note}</p></div>`;
@@ -656,7 +703,7 @@ async function makeChallenge(){if(!G||!G.over||!NET)return;const g=G;
  if(G===g)render()}
 function dailyShare(){const t=score(G.players[0]).total,link=siteBase()+'?daily';ui.share={st:'ok',id:null,link,text:`Hello: Neighbourhood Builder daily, ${fdLong(G.date,1)}: I scored ${t}. Play today's game: ${link}`};render()}
 function afterConnect(){loadDaily();renderDaily();
- if(NET==='web'){try{const q=new URLSearchParams(location.search);const c=q.get('c');if(c&&!G){openChal(c)}else if(q.has('daily')&&!G){setTimeout(()=>{const d=$('#dailypad');if(d)d.scrollIntoView({behavior:'smooth'})},300)}if(c||q.has('daily'))history.replaceState(null,'',location.pathname)}catch(e){}}}
+ if(NET==='web'){try{const q=new URLSearchParams(location.search);const c=q.get('c');if(c&&!G){ui.entered=true;openChal(c)}else if(q.has('daily')&&!G){ui.entered=true;render();setTimeout(()=>{const d=$('#dailypad');if(d)d.scrollIntoView({behavior:'smooth'})},300)}if(c||q.has('daily'))history.replaceState(null,'',location.pathname)}catch(e){}}}
 function boardHTML(p,num){const live=num!==undefined,est=estates(p),inComp=(s,i)=>est.some(e=>e.s===s&&e.comp&&e.size<=6&&i>=e.a&&i<=e.b);
  const hl=(s,i)=>!live?false:T.step==='place'?legal(p,s,i,num):T.step==='ext'?extVal(p,s,i)!==null:false,tg=live?'button':'div';
  return p.h.map((st,s)=>{const pk=PARKV[s].map((v,k)=>`<i class="${k<p.parks[s]?'x':''}${k===p.parks[s]?' cur':''}${k===PARKV[s].length-1?' last':''}">${v}</i>`).join('');let row='';
@@ -664,8 +711,9 @@ function boardHTML(p,num){const live=num!==undefined,est=estates(p),inComp=(s,i)
    row+=`<${tg} class="${c.join(' ')}"${live?` data-a="house" data-x="${s}" data-y="${i}"`:''} aria-label="${SN[s]} lot ${i+1}${h?', '+h.v:''}"><span class="pl"></span><span class="rf"></span><span class="dw"></span>${h?`<span class="n">${h.v}</span>`:''}${h&&h.b?'<sup>ext</sup>':''}</${tg}>`;
    if(i<st.length-1)row+=`<${tg} class="fz${p.f[s][i]?' on':''}${live&&T.step==='fence'&&fenceOk(p,s,i)?' lg':''}"${live?` data-a="fence" data-x="${s}" data-y="${i}" aria-label="Gap after lot ${i+1}"`:''}></${tg}>`});
   return`<div class="blk"><div class="sh"><span class="sn">${SN[s]}</span><span class="pk">${pk}</span></div><div class="lots">${row}</div><div class="road"></div></div>`}).join('')}
-function render(){renderViewer();const cv=ui.view==='chal';$('#chal').hidden=!cv;if(cv){$('#setup').hidden=true;$('#game').hidden=true;$('#stats').hidden=true;$('#ov').hidden=true;$('#ov').innerHTML='';renderChal();return}
- const sv=ui.view==='stats';$('#stats').hidden=!sv;if(sv){$('#setup').hidden=true;$('#game').hidden=true;$('#ov').hidden=true;$('#ov').innerHTML='';renderStats();return}
+function render(){renderViewer();const cv=ui.view==='chal';$('#chal').hidden=!cv;if(cv){$('#title').hidden=true;$('#setup').hidden=true;$('#game').hidden=true;$('#stats').hidden=true;$('#ov').hidden=true;$('#ov').innerHTML='';renderChal();return}
+ const sv=ui.view==='stats';$('#stats').hidden=!sv;if(sv){$('#title').hidden=true;$('#setup').hidden=true;$('#game').hidden=true;$('#ov').hidden=true;$('#ov').innerHTML='';renderStats();return}
+ const tv=!G&&!ui.entered;$('#title').hidden=!tv;if(tv){$('#setup').hidden=true;$('#game').hidden=true;$('#ov').hidden=true;$('#ov').innerHTML='';renderTitle();return}
  $('#setup').hidden=!!G;$('#game').hidden=!G;
  if(!G){$('#ov').hidden=true;$('#ov').innerHTML='';renderSetup();return}
  const p=P(),sc=score(p),multi=G.players.length>1;
@@ -703,6 +751,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a==='new'){if(!ui.confirm){ui.confirm=true;render();setTimeout(()=>{ui.confirm=false;if(G)render()},3000);return}ui.confirm=false;G=null;T=null;wipe();render();return}
  if(a==='again'){G=null;T=null;ui.end=null;ui.share=null;render();loadDaily(1);return}
  if(a==='stats'){if(G&&G.over){G=null;T=null}if(NET==='web')loadWebGames();ui.view='stats';ui.rconf=false;ui.msg='';render();scrollTo(0,0);return}
+ if(a==='tdaily'){enter('#dailypad');return}
+ if(a==='tclassic'){enter('#classicpad');return}
+ if(a==='thow'){enter('#howto',1);return}
+ if(a==='tresume'){const d=load();if(d){ui.entered=true;G=d.G;T=d.T;ui.pass=false;render();scrollTo(0,0)}return}
+ if(a==='ttitle'){ui.entered=false;render();scrollTo(0,0);return}
  if(a==='dstart'){startDaily();return}
  if(a==='copen'){openChal($('#ccode').value);return}
  if(a==='caccept'){acceptChal();return}
