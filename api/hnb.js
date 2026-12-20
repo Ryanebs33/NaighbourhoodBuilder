@@ -191,6 +191,20 @@ module.exports = async (req, res) => {
       }
       return fail(res, 400, 'bad', 'Unknown request');
     }
+    if (b.type === 'arename') {
+      const sec = process.env.HNB_ADMIN;
+      if (!sec || typeof b.key !== 'string' || b.key !== sec) return fail(res, 403, 'nope', 'Not allowed');
+      const to = String(b.to || '').trim().slice(0, 16), from = String(b.from || '');
+      if (!nk(to) || !from) return fail(res, 400, 'bad', 'Bad names');
+      const list = (await R('LRANGE', 'hnb:games', 0, 999)) || [];
+      const idx = list.findIndex(v => { const g = parse(v); return g && g.id === b.id; });
+      if (idx < 0) return fail(res, 404, 'notfound', 'No such game');
+      const g = parse(list[idx]); let n = 0;
+      g.ps.forEach(pl => { if (pl.n === from) { pl.n = to; n++; } });
+      g.w = (g.w || []).map(x => (x === from ? to : x));
+      await R('LSET', 'hnb:games', idx, JSON.stringify(g));
+      return res.status(200).json({ ok: true, renamed: n });
+    }
     if (b.type === 'game') {
       const g = cleanGame(b.g); if (!g) return fail(res, 400, 'bad', 'Bad game');
       if (await R('SADD', 'hnb:gids', g.id)) { await R('LPUSH', 'hnb:games', JSON.stringify(g)); await R('LTRIM', 'hnb:games', 0, 999); }
